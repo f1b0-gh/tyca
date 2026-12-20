@@ -1,0 +1,24 @@
+{
+  "op": "fit",
+  "problem": {
+    "study": {
+      "version": "five-applications-v1",
+      "conditions": [
+        {"name": "A", "regime": "definitional", "source": "Unanimity requires a vote"},
+        {"name": "B", "regime": "protocol", "source": "Deadline recorded on each application"}
+      ],
+      "outcome": {"name": "Y", "regime": "protocol", "source": "Approval register"},
+      "cases": [
+        {"id": "1", "values": ["1","1"], "outcome": "1"},
+        {"id": "2", "values": ["0","1"], "outcome": "1"},
+        {"id": "3", "values": ["1","0"], "outcome": "0"},
+        {"id": "4", "values": ["0","0"], "outcome": "0"},
+        {"id": "5", "values": ["!","1"], "outcome": "0"}
+      ]
+    },
+    "field": ["A", "B"],
+    "scope": "eligible",
+    "policy": {"numerator": 3, "denominator": 4, "min_support": 1}
+  },
+  "budget": 10000
+}

@@ -1,0 +1,22 @@
+[workspace]
+members = ["rust/core", "rust/tyca", "rust/python"]
+default-members = ["rust/core", "rust/tyca"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+
+[profile.release]
+overflow-checks = true

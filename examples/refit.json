@@ -1,0 +1,22 @@
+{
+  "op": "refit",
+  "release": {
+    "version": "2017-18_designed_extension",
+    "conditions": ["A", "B", "C"],
+    "outcome": "Y",
+    "policy": {"numerator": 3, "denominator": 4, "min_support": 1},
+    "sizes": [18, 106, 7, 52, 17, 271, 13, 141],
+    "edges": [59, 15, 16, 91, 176, 47, 17, 150, 133, 18, 235, 120],
+    "target": "00110011",
+    "source": [
+      {"hits": 9, "support": 17},
+      {"hits": 49, "support": 105},
+      {"hits": 5, "support": 6},
+      {"hits": 41, "support": 51},
+      {"hits": 6, "support": 16},
+      {"hits": 126, "support": 270},
+      {"hits": 11, "support": 12},
+      {"hits": 108, "support": 140}
+    ]
+  }
+}

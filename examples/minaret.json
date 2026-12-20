@@ -1,0 +1,344 @@
+{
+  "op": "score",
+  "problem": {
+    "study": {
+      "version": "minaret-v1",
+      "conditions": [
+        {
+          "name": "A",
+          "regime": "protocol",
+          "source": "Minaret illustrative five-canton exclusion"
+        },
+        {
+          "name": "L",
+          "regime": "protocol",
+          "source": "Minaret illustrative five-canton exclusion"
+        },
+        {
+          "name": "S",
+          "regime": "protocol",
+          "source": "Minaret illustrative five-canton exclusion"
+        },
+        {
+          "name": "T",
+          "regime": "protocol",
+          "source": "Minaret illustrative five-canton exclusion"
+        },
+        {
+          "name": "X",
+          "regime": "theoretical",
+          "source": "Minaret illustrative five-canton exclusion"
+        }
+      ],
+      "outcome": {
+        "name": "M",
+        "regime": "protocol",
+        "source": "Minaret illustrative five-canton exclusion"
+      },
+      "cases": [
+        {
+          "id": "LU",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "UR",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "SZ",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "OW",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "NW",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "AR",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "AI",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "GL",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "ZG",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "SO",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "SG",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "AG",
+          "values": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "VD",
+          "values": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "NE",
+          "values": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "GE",
+          "values": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "GR",
+          "values": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "TG",
+          "values": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "ZH",
+          "values": [
+            "1",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "BE",
+          "values": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "FR",
+          "values": [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "BS",
+          "values": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "BL",
+          "values": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "SH",
+          "values": [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "TI",
+          "values": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "VS",
+          "values": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "JU",
+          "values": [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        }
+      ]
+    },
+    "field": [
+      "A",
+      "L",
+      "S",
+      "T",
+      "X"
+    ],
+    "scope": "eligible",
+    "policy": {
+      "numerator": 3,
+      "denominator": 4,
+      "min_support": 1
+    }
+  },
+  "rule": [
+    "10111"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "op": "fuzzy",
+  "problem": {
+    "version": "B4-5.3",
+    "conditions": [
+      {
+        "name": "X1",
+        "regime": "protocol",
+        "source": "B4 section 5.3"
+      },
+      {
+        "name": "X2",
+        "regime": "protocol",
+        "source": "B4 section 5.3"
+      }
+    ],
+    "outcome": {
+      "name": "Y",
+      "regime": "protocol",
+      "source": "B4 section 5.3"
+    },
+    "cases": [
+      {
+        "id": "u1",
+        "values": [
+          "0.8",
+          "0.2"
+        ],
+        "outcome": "0.4",
+        "weight": "1"
+      },
+      {
+        "id": "u2",
+        "values": [
+          "0.7",
+          "0.1"
+        ],
+        "outcome": "0.3",
+        "weight": "1"
+      },
+      {
+        "id": "u3",
+        "values": [
+          "0.1",
+          "0.9"
+        ],
+        "outcome": "0.8",
+        "weight": "1"
+      },
+      {
+        "id": "u4",
+        "values": [
+          "0.2",
+          "0.8"
+        ],
+        "outcome": "0.7",
+        "weight": "1"
+      },
+      {
+        "id": "u5",
+        "values": [
+          "0.9",
+          "0.1"
+        ],
+        "outcome": "0.9",
+        "weight": "0"
+      },
+      {
+        "id": "u6",
+        "values": [
+          "0.8",
+          "0.2"
+        ],
+        "outcome": "0.8",
+        "weight": "0"
+      }
+    ],
+    "policy": {
+      "numerator": 3,
+      "denominator": 4,
+      "min_support": 1
+    }
+  },
+  "rule": [
+    "1-"
+  ]
+}

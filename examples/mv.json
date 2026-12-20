@@ -1,0 +1,160 @@
+{
+  "op": "mv",
+  "problem": {
+    "version": "B4-crossing",
+    "conditions": [
+      {
+        "column": {
+          "name": "X",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        "levels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "outcome": {
+      "name": "Y",
+      "regime": "protocol",
+      "source": "constructed example"
+    },
+    "cases": [
+      {
+        "id": "c1",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c2",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c3",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c4",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c5",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "0"
+      },
+      {
+        "id": "c6",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "0"
+      },
+      {
+        "id": "c7",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c8",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "c9",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      }
+    ],
+    "scope": "eligible",
+    "policy": {
+      "numerator": 3,
+      "denominator": 4,
+      "min_support": 1
+    }
+  },
+  "term": [
+    "0"
+  ],
+  "budget": 1000
+}

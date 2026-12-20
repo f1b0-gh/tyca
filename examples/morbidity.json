@@ -1,0 +1,144 @@
+{
+  "op": "audit",
+  "problem": {
+    "study": {
+      "version": "morbidity-v1",
+      "conditions": [
+        {
+          "name": "D",
+          "regime": "protocol",
+          "source": "Morbidity example with protocol exclusions"
+        },
+        {
+          "name": "H",
+          "regime": "protocol",
+          "source": "Morbidity example with protocol exclusions"
+        },
+        {
+          "name": "K",
+          "regime": "protocol",
+          "source": "Morbidity example with protocol exclusions"
+        }
+      ],
+      "outcome": {
+        "name": "DEP",
+        "regime": "protocol",
+        "source": "Morbidity example with protocol exclusions"
+      },
+      "cases": [
+        {
+          "id": "1",
+          "values": [
+            "1",
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "2",
+          "values": [
+            "1",
+            "0",
+            "1"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "3",
+          "values": [
+            "1",
+            "1",
+            "!"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "4",
+          "values": [
+            "0",
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "5",
+          "values": [
+            "1",
+            "1",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "6",
+          "values": [
+            "1",
+            "0",
+            "0"
+          ],
+          "outcome": "?"
+        },
+        {
+          "id": "7",
+          "values": [
+            "1",
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "8",
+          "values": [
+            "0",
+            "0",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "9",
+          "values": [
+            "1",
+            "!",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "10",
+          "values": [
+            "0",
+            "1",
+            "0"
+          ],
+          "outcome": "0"
+        }
+      ]
+    },
+    "field": [
+      "D",
+      "H",
+      "K"
+    ],
+    "scope": "eligible",
+    "policy": {
+      "numerator": 3,
+      "denominator": 4,
+      "min_support": 1
+    }
+  },
+  "rule": [
+    "110"
+  ],
+  "declaration": {
+    "column": "K",
+    "predicate": null,
+    "derived": {},
+    "add_back": {
+      "3": false
+    }
+  }
+}

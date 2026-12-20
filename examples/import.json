@@ -1,0 +1,15 @@
+{
+  "op": "import_csv",
+  "schema": {
+    "version": "records-v1",
+    "id": "case",
+    "conditions": [
+      {"name":"A", "regime":"definitional", "source":"Panel decision"}
+    ],
+    "outcome":{"name":"Y","regime":"protocol","source":"Outcome register"},
+    "field":["A"],
+    "scope":"eligible",
+    "policy":{"numerator":1,"denominator":1,"min_support":1}
+  },
+  "csv": "case,A,Y\r\n001,1,1\r\n\"two, additional\",?,0\r\n003,!,1\r\n"
+}

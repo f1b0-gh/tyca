@@ -1,0 +1,78 @@
+{
+  "op": "extend",
+  "problem": {
+    "study": {
+      "version": "example-v1",
+      "conditions": [
+        {
+          "name": "A",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        {
+          "name": "B",
+          "regime": "protocol",
+          "source": "constructed example"
+        }
+      ],
+      "outcome": {
+        "name": "Y",
+        "regime": "protocol",
+        "source": "constructed example"
+      },
+      "cases": [
+        {
+          "id": "c1",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c2",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c3",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c4",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "?"
+        }
+      ]
+    },
+    "scope": "all",
+    "field": [
+      "A",
+      "B"
+    ],
+    "policy": {
+      "numerator": 1,
+      "denominator": 1,
+      "min_support": 1
+    }
+  },
+  "source": [
+    "c1",
+    "c2",
+    "c3"
+  ],
+  "rule": [
+    "11"
+  ],
+  "budget": 100
+}

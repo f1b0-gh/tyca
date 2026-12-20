@@ -1,0 +1,115 @@
+{
+  "op": "history",
+  "problem": {
+    "study": {
+      "version": "example-v1",
+      "conditions": [
+        {
+          "name": "A",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        {
+          "name": "B",
+          "regime": "protocol",
+          "source": "constructed example"
+        }
+      ],
+      "outcome": {
+        "name": "Y",
+        "regime": "protocol",
+        "source": "constructed example"
+      },
+      "cases": [
+        {
+          "id": "c1",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c2",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c3",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c4",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "?"
+        }
+      ]
+    },
+    "scope": "all",
+    "field": [
+      "A",
+      "B"
+    ],
+    "policy": {
+      "numerator": 1,
+      "denominator": 1,
+      "min_support": 1
+    }
+  },
+  "rule": [
+    "11"
+  ],
+  "budget": 1000,
+  "events": [
+    {
+      "id": "e1",
+      "operation": {
+        "kind": "announce",
+        "claim": "proved"
+      }
+    },
+    {
+      "id": "e2",
+      "operation": {
+        "kind": "observe",
+        "measurement": {
+          "case": "c4",
+          "column": "Y"
+        },
+        "value": true
+      }
+    },
+    {
+      "id": "e3",
+      "operation": {
+        "kind": "announce",
+        "claim": "proved"
+      }
+    },
+    {
+      "id": "e4",
+      "operation": {
+        "kind": "correct",
+        "previous": "e2",
+        "value": false
+      }
+    },
+    {
+      "id": "e5",
+      "operation": {
+        "kind": "withdraw",
+        "previous": "e4"
+      }
+    }
+  ]
+}

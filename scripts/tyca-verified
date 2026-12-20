@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Only the byte sequence checked by the Lean kernel can reach stdout.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/scripts/verified-lib.sh"
+export ELAN_TOOLCHAIN="$(cat "$root/lean-toolchain")"
+usage() {
+    echo 'Usage: scripts/tyca-verified [REQUEST|-] | --check REQUEST RECORD' >&2
+    exit 2
+}
+check=false
+if [[ ${1:-} == --check ]]; then
+    [[ $# == 3 ]] || usage
+    check=true
+    shift
+    [[ $1 != - || $2 != - ]] || usage
+else
+    [[ $# -le 1 ]] || usage
+fi
+stage=$(mktemp -d "${TMPDIR:-/tmp}/tyca-certified.XXXXXXXXXX")
+stage=$(cd "$stage" && pwd)
+trap 'rm -rf -- "$stage"' EXIT
+echo "Verification directory $stage" >&2
+capture() {
+    head -c "$(($3+1))" -- "$1" >"$2"
+    if (( $(wc -c <"$2") > $3 )); then
+        echo 'Input exceeds size limit' >&2
+        exit 1
+    fi
+}
+capture "${1:--}" "$stage/request" 16777216
+if "$check"; then
+    capture "$2" "$stage/record" 134217728
+else
+    (cd "$root" && cargo run --locked --quiet -p tyca -- --retain-input "$stage/request") >"$stage/record"
+    if (( $(wc -c <"$stage/record") > 134217728 )); then
+        echo 'Report exceeds size limit' >&2
+        exit 1
+    fi
+fi
+build_gate "$stage" >"$stage/build.log" || { tail -n 10 "$stage/build.log" >&2; exit 1; }
+check_gate "$stage" "$stage/request" "$stage/record" "$stage/verified"
+cat "$stage/verified"

@@ -1,0 +1,117 @@
+{
+  "op": "register",
+  "problem": {
+    "study": {
+      "version": "example-v1",
+      "conditions": [
+        {
+          "name": "A",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        {
+          "name": "B",
+          "regime": "protocol",
+          "source": "constructed example"
+        }
+      ],
+      "outcome": {
+        "name": "Y",
+        "regime": "protocol",
+        "source": "constructed example"
+      },
+      "cases": [
+        {
+          "id": "c1",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c2",
+          "values": [
+            "1",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "c3",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "c4",
+          "values": [
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c5",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "?"
+        },
+        {
+          "id": "c6",
+          "values": [
+            "1",
+            "0"
+          ],
+          "outcome": "1"
+        }
+      ]
+    },
+    "scope": "all",
+    "field": [
+      "A",
+      "B"
+    ],
+    "policy": {
+      "numerator": 1,
+      "denominator": 1,
+      "min_support": 1
+    }
+  },
+  "groups": [
+    {
+      "name": "one",
+      "cases": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "name": "two",
+      "cases": [
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "name": "three",
+      "cases": [
+        "c5",
+        "c6"
+      ]
+    }
+  ],
+  "rules": [
+    [
+      "11"
+    ],
+    [
+      "1-"
+    ]
+  ],
+  "budget": 1000
+}

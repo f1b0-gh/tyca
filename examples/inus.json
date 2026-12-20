@@ -1,0 +1,70 @@
+{
+  "op": "certify",
+  "problem": {
+    "study": {
+      "version": "example-v1",
+      "conditions": [
+        {
+          "name": "A",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        {
+          "name": "B",
+          "regime": "protocol",
+          "source": "constructed example"
+        }
+      ],
+      "outcome": {
+        "name": "Y",
+        "regime": "protocol",
+        "source": "constructed example"
+      },
+      "cases": [
+        {
+          "id": "c1",
+          "values": [
+            "1",
+            "1"
+          ],
+          "outcome": "1"
+        },
+        {
+          "id": "c2",
+          "values": [
+            "1",
+            "0"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "c3",
+          "values": [
+            "0",
+            "1"
+          ],
+          "outcome": "0"
+        },
+        {
+          "id": "c4",
+          "values": [
+            "0",
+            "0"
+          ],
+          "outcome": "1"
+        }
+      ]
+    },
+    "scope": "all",
+    "field": [
+      "A",
+      "B"
+    ],
+    "policy": {
+      "numerator": 1,
+      "denominator": 1,
+      "min_support": 1
+    }
+  },
+  "term": "11"
+}

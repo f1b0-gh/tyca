@@ -1,0 +1,146 @@
+{
+  "op": "recode",
+  "problem": {
+    "version": "B4-inspection",
+    "conditions": [
+      {
+        "column": {
+          "name": "B",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        "levels": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "column": {
+          "name": "X",
+          "regime": "protocol",
+          "source": "constructed example"
+        },
+        "levels": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "outcome": {
+      "name": "Y",
+      "regime": "protocol",
+      "source": "constructed example"
+    },
+    "cases": [
+      {
+        "id": "1",
+        "values": [
+          {
+            "raw": "1",
+            "defined": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "raw": "2",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "2",
+        "values": [
+          {
+            "raw": "1",
+            "defined": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "raw": null,
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ],
+            "compatible": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "0"
+      },
+      {
+        "id": "3",
+        "values": [
+          {
+            "raw": "1",
+            "defined": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      },
+      {
+        "id": "4",
+        "values": [
+          {
+            "raw": "0",
+            "defined": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "raw": null,
+            "defined": [
+              "0",
+              "1",
+              "2"
+            ],
+            "compatible": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "outcome": "1"
+      }
+    ],
+    "scope": "eligible",
+    "policy": {
+      "numerator": 3,
+      "denominator": 4,
+      "min_support": 1
+    }
+  },
+  "predicates": [
+    [
+      "1"
+    ],
+    [
+      "2"
+    ]
+  ],
+  "budget": 100
+}

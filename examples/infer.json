@@ -1,0 +1,24 @@
+{
+  "op": "infer",
+  "problem": {
+    "study": {
+      "version": "seven-withheld-outcomes",
+      "conditions": [{"name": "B", "regime": "protocol", "source": "Subgroup selection"}],
+      "outcome": {"name": "Y", "regime": "protocol", "source": "Withheld responses"},
+      "cases": [
+        {"id": "1", "values": ["1"], "outcome": "?"},
+        {"id": "2", "values": ["1"], "outcome": "?"},
+        {"id": "3", "values": ["1"], "outcome": "?"},
+        {"id": "4", "values": ["1"], "outcome": "?"},
+        {"id": "5", "values": ["1"], "outcome": "?"},
+        {"id": "6", "values": ["1"], "outcome": "?"},
+        {"id": "7", "values": ["1"], "outcome": "?"}
+      ]
+    },
+    "field": ["B"],
+    "scope": "all",
+    "policy": {"numerator": 3, "denominator": 4, "min_support": 1}
+  },
+  "rule": ["1"],
+  "budget": 100
+}
