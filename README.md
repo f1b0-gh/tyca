@@ -103,3 +103,7 @@ scripts/tyca-verified --check examples/infer.json answer.json
 ```
 
 The verifier prints the checked record only on success. A rejected record or exhausted verifier gives no scientific verdict. See the [usage guide](USAGE.md), [proof inventory](verification/README.md) and [compact binary format](spec/wire-v1.md).
+
+## License
+
+TYCA and DTYCA are licensed under the [Apache License, Version 2.0](LICENSE).

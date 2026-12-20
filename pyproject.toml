@@ -5,6 +5,8 @@ build-backend = "maturin"
 [project]
 name = "tyca"
 version = "0.1.0"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["pydantic>=2.10,<3"]
 
