@@ -2,6 +2,20 @@
 
 Run commands from the repository root. Every request names one operation with `op`. A successful response contains `request` and `report`. The latter has a matching `op` and a `result`. A failed computation exits with an error.
 
+## Try the examples
+
+With Rust and Cargo installed, run any of the following commands.
+
+```sh
+cargo run --locked -q -p tyca -- examples/panel.json
+cargo run --locked -q -p tyca -- examples/infer.json
+cargo run --locked -q -p tyca -- examples/design.json
+cargo run --locked -q -p tyca -- examples/refit.json
+cargo run --locked -q -p tyca -- examples/history.json
+```
+
+In the grant example, look at `report.result.cover` and `report.result.score.field` together. The rule drops the vote condition, but the original population stays in the report. [Compare the wider claim](docs/science.md#which-applications-count) or [check the timing of an announcement](docs/science.md#was-the-conclusion-justified-at-the-time).
+
 ## Binary studies
 
 Start with [the five-case panel](examples/panel.json). The study specifies a version, ordered conditions, an outcome, and cases with unique IDs. Each column has a name, regime and declaration source. Case values follow study order. Literals follow the separate `field` order.
@@ -43,6 +57,16 @@ jq '{op:"fuzzy_search",problem,budget:100000}' examples/fuzzy.json | cargo run -
 ```
 
 ## Replay and certification
+
+To have Lean check a result, install the pinned toolchain with elan. The first verifier command produces a checked record. The second checks that record against the original request.
+
+```sh
+elan toolchain install "$(cat lean-toolchain)"
+scripts/tyca-verified examples/infer.json > answer.json
+scripts/tyca-verified --check examples/infer.json answer.json
+```
+
+The verifier prints the checked record only on success. A rejected record or an exhausted verifier gives no scientific verdict. See [what Lean checks](verification/README.md#checking-a-particular-report).
 
 `cargo run --locked -q -p tyca -- --check answer.json` recomputes the embedded request. Use `--retain-input` when producing a record for external checking. `scripts/tyca-verified REQUEST` does this automatically. Its `--check REQUEST RECORD` mode reads a separate original request. It requires the same decoded JSON including member order. Whitespace outside strings and equivalent escapes may differ. Reordering keys or adding defaults can invalidate the binding. Keep the original file. A single `-` may stand for standard input.
 
