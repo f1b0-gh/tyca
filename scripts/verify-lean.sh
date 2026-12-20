@@ -62,7 +62,7 @@ done
     cd lean
     export LEAN_PATH="$stage"
     for m in Applicability Assignments Projection Wire Unique Margins Threshold Identification \
-             Fields EdgeOrder EdgeCheck Document Named Bindings Warranted Release Work Reports Research ImportCsv Diagnostics Calibrated Nominal Schema Gate CertifiedSearch; do
+             Fields EdgeOrder EdgeCheck Document Named Bindings Warranted Release Work Reports Research ImportCsv Diagnostics Calibrated Nominal Schema Gate CertifiedSearch Temporal; do
         lean -o "$stage/$m.olean" "$m.lean"
     done
     export LEAN_PATH="$stage:$stage/ok:$backend"
@@ -75,6 +75,9 @@ grep -Fxq "'TycaScope.recoverable_iff' depends on axioms: [propext, Quot.sound]"
 for name in TycaScope.cutoff_agree_iff Fields.status Fields.accepts_mask Document.paired Named.cover_sound Named.certified_optimum Named.impossible \
             Bindings.inference Bindings.document_warrant Release.direction \
             Gate.bound Gate.inference Gate.optimum Gate.exhaustive Work.exact_budget Work.choose_exact \
+            Gate.history Research.prefix_run Research.no_hindsight Research.live_ids Research.event_sound \
+            Research.scenarios_exact Research.scenario_sound Research.all_withdrawals \
+            Research.support_exactly Research.withdrawal_exactly \
             TycaProof.charge_refines TycaProof.same_name_refines TycaProof.name_index_refines \
             TycaProof.lookup TycaProof.combination_pivot_refines \
             Analysis.optimal_iff Analysis.optimal_cost Refit.edge_index Refit.layout_unique Refit.wire_iff \

@@ -13,7 +13,7 @@ Four of [five grant applications](examples/panel.json) went to a vote. Among tho
 
 The fifth application arrived on time and was rejected without a vote. At a 75% approval cutoff, the rule **passes among applications with votes (2/2)** and **fails across all five (2/3)**.
 
-Now hide the fifth decision. Approval gives 3/3 and rejection gives 2/3. [Recovering that decision](docs/science.md#which-applications-count) would settle the wider claim. There was never a fifth vote to investigate.
+Now hide the fifth decision. Approval gives 3/3 and rejection gives 2/3. [Recovering that decision](docs/science.md#which-applications-count) would settle the wider claim. DTYCA can also show [when a conclusion became justified](docs/science.md#was-the-conclusion-justified-at-the-time) and [which records it depends on](docs/science.md#which-evidence-would-change-the-conclusion).
 
 Rust computes the answer. Lean can check both the calculation and the inference. Proving that the rule passes requires it to pass in **every** dataset compatible with the evidence. Here **two** compatible datasets give opposite answers, proving that the evidence leaves the question open.
 

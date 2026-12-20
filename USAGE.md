@@ -56,6 +56,30 @@ jq '{op:"mv_search",problem,budget:100000}' examples/mv.json | cargo run --locke
 jq '{op:"fuzzy_search",problem,budget:100000}' examples/fuzzy.json | cargo run --locked -q -p tyca
 ```
 
+## Evidence dependencies
+
+The [history example](examples/history.json) records observations, corrections, withdrawals and announcements in order. Use a unique nonblank ID for each event. Only an unknown cell can receive an observation. A correction replaces a live observation under a new ID. Withdrawing the correction leaves that cell unknown. Superseded IDs cannot be used again.
+
+Insert `{"id":"audit","operation":{"kind":"explain"}}` wherever you want to examine the current finding. It leaves the evidence unchanged. To audit an announcement, put it immediately before or after that announcement. The [worked example](examples/withdrawals.json) needs exactly 124 budget units.
+
+```sh
+cargo run --locked -q -p tyca -- examples/withdrawals.json |
+  jq '.report.result.steps[] | select(.scenarios) |
+    {event, finding, supports: [.scenarios[] | select(.minimal_support) | .retained],
+     withdrawals: [.scenarios[] | select(.minimal_withdrawal) | .withdrawn]}'
+```
+
+Each scenario partitions the live event IDs into `retained` and `withdrawn`. Its `finding` is the result after restoring the withdrawn cells to unknown. Initial data, scope, rule and policy stay fixed.
+
+* `minimal_support` means the retained observations reproduce the current finding and no proper subset does. An empty set can suffice.
+* `minimal_withdrawal` means removing these observations changes the finding and no proper subset of them does.
+
+Minimality refers to inclusion. Sets of different sizes can qualify. For an unjustified announcement, the table explains the finding supported by the evidence. It does not assume the announced verdict is correct.
+
+With *n* live observations the report has 2ⁿ scenarios, starting with no withdrawals. IDs are sorted in ascending order, with the last ID toggling fastest. Each scenario costs one unit plus the number of live IDs, the number of study cases and the cost of inference on the modified data. The ordinary event charge still applies. An explanation accepts up to 12 live IDs. Each scenario uses 256 budgeted bytes plus the UTF-8 byte lengths of its live IDs. The limit across a history is 16 MiB. This accounting is separate from the JSON size limits. Exceeding a limit returns an error. Histories without `explain` keep their previous format and cost.
+
+See the [scientific interpretation](docs/science.md#which-evidence-would-change-the-conclusion) and [proofs](verification/README.md#investigation-histories).
+
 ## Replay and certification
 
 To have Lean check a result, install the pinned toolchain with elan. The first verifier command produces a checked record. The second checks that record against the original request.

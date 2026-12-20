@@ -1,0 +1,31 @@
+{
+  "op": "history",
+  "problem": {
+    "study": {
+      "version": "redundant-evidence-v1",
+      "conditions": [{"name": "B", "regime": "protocol", "source": "Deadline records"}],
+      "outcome": {"name": "Y", "regime": "protocol", "source": "Approval register"},
+      "cases": [
+        {"id": "1", "values": ["1"], "outcome": "1"},
+        {"id": "2", "values": ["1"], "outcome": "?"},
+        {"id": "3", "values": ["1"], "outcome": "?"}
+      ]
+    },
+    "field": ["B"],
+    "scope": "all",
+    "policy": {"numerator": 2, "denominator": 3, "min_support": 1}
+  },
+  "rule": ["1"],
+  "budget": 124,
+  "events": [
+    {"id": "early", "operation": {"kind": "announce", "claim": "proved"}},
+    {"id": "b", "operation": {"kind": "observe", "measurement": {"case": "2", "column": "Y"}, "value": true}},
+    {"id": "a", "operation": {"kind": "observe", "measurement": {"case": "3", "column": "Y"}, "value": true}},
+    {"id": "now", "operation": {"kind": "announce", "claim": "proved"}},
+    {"id": "both", "operation": {"kind": "explain"}},
+    {"id": "c", "operation": {"kind": "correct", "previous": "b", "value": false}},
+    {"id": "revised", "operation": {"kind": "explain"}},
+    {"id": "take-back", "operation": {"kind": "withdraw", "previous": "a"}},
+    {"id": "last", "operation": {"kind": "explain"}}
+  ]
+}

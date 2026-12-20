@@ -39,7 +39,7 @@ extend	B2 §2	empirical	Local and target verdicts	Source subset and fixed questi
 register	B2 §3	empirical	All ordered group pairs and rules	Disjoint exhaustive partition	Problem::register	-	-	register_covers_ordered_pairs_and_blocks_bad_partitions	Obligation indexing
 infer	B2 §4	empirical	Support, consistency extrema and witnesses	Independent binary cells	Problem::infer	-	-	all_20439_partial_conjunction_tables	Rust column selection, single term branch and witness serialization
 design	B2 §5	empirical	Minimum worst-case number of individual questions	Independent binary cells and unit costs	Problem::design	-	-	adaptive_strategy_minimises_worst_case_and_preserves_input	Planner equivalence and emitted strategy
-history	B2 §5	empirical	Justification when announced	Ordered events with stable IDs	Problem::history	-	-	withdrawal_cannot_rewrite_an_earlier_announcement	Event processing and provenance
+history	B2 §5	empirical	Announcements and joint withdrawal explanations	Ordered events with stable IDs	Problem::history	-	-	joint_withdrawal_and_supersession	Rust event handling, subset enumeration and input provenance
 refit	Refit §4	empirical	Compatible functions and minimum count questions	Consistent complete marginals with support	Release::audit	-	-	every_small_marginal_release_and_target_against_independent_worlds	Existence of a Rust candidate and boundary selection
 inspect	B1 $2	proved	Bytewise column-name equality	Two byte slices	same_name	TycaRust.same_name	Boundary.same_name_refines	lookup_is_exact_and_first	String-to-byte conversion
 inspect	B1 $2	proved	First true flag or absence	Any Boolean slice	name_index	TycaRust.name_index	Boundary.name_index_refines	lookup_is_exact_and_first	Boundary.lookup composes the comparison calls given the ordered flags

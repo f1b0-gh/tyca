@@ -11,6 +11,12 @@ trap 'rm -rf -- "$stage"' EXIT
 echo "Boundary checks in $stage" >&2
 mkdir "$stage/modules"
 build_gate "$stage/modules" >"$stage/build.log" || { tail -n 10 "$stage/build.log" >&2; exit 1; }
+LEAN_PATH="$stage/modules" lean lean/Temporal.lean | tee "$stage/temporal.log"
+for name in Gate.history Research.prefix_run Research.no_hindsight Research.live_ids Research.event_sound \
+            Research.scenarios_exact Research.scenario_sound Research.all_withdrawals \
+            Research.support_exactly Research.withdrawal_exactly; do
+    grep -Fxq "'$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$stage/temporal.log"
+done
 for file in examples/*.json; do jq -c . "$file" >"$stage/$(basename "$file")"; done
 # Derive the remaining public requests without changing any example.
 jq -c '{op:"inspect",problem}' examples/panel.json >"$stage/inspect.json"
@@ -52,6 +58,11 @@ for name in infer design history register extend mv recode fuzzy_search panel co
     jq '.request' "$stage/changed" >"$stage/other"
     reject "$stage/other" "$stage/changed"
 done
+jq '.report.result.steps[4].scenarios |= reverse' "$stage/withdrawals.json.record" >"$stage/changed"
+reject "$stage/withdrawals.json" "$stage/changed"
+jq '.request.budget = 123' "$stage/withdrawals.json.record" >"$stage/changed"
+jq '.request' "$stage/changed" >"$stage/other"
+reject "$stage/other" "$stage/changed"
 printf '\377' >"$stage/other"
 reject "$stage/other" "$stage/infer.json.record"
 echo 'Rejected request substitution, altered counts, unfunded search and invalid UTF-8'

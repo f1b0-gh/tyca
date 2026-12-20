@@ -253,6 +253,19 @@ pub enum Operation {
     Announce {
         claim: Finding,
     },
+    /// Analyse every joint withdrawal at this point without changing the log.
+    Explain {},
+}
+
+/// One partition of the live event IDs. Minimality is by set inclusion,
+/// relative to the actual finding and the fixed initial observations.
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct Scenario {
+    pub retained: Vec<String>,
+    pub withdrawn: Vec<String>,
+    pub finding: Finding,
+    pub minimal_support: bool,
+    pub minimal_withdrawal: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -260,12 +273,99 @@ pub struct Step {
     pub event: String,
     pub finding: Finding,
     pub justified: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scenarios: Option<Vec<Scenario>>,
 }
 #[derive(Debug, Serialize)]
 pub struct History {
     pub initial: Finding,
     pub steps: Vec<Step>,
     pub current: Inference,
+}
+
+/// For each mask, propagate existence of a qualifying subset from its
+/// immediate predecessors. The finding itself need not be monotone.
+fn minimal_sets(size: usize, qualifies: impl Fn(usize) -> bool) -> Vec<bool> {
+    let mut contains = vec![false; size];
+    let mut minimal = vec![false; size];
+    for mask in 0..size {
+        let mut bits = mask;
+        while bits != 0 {
+            let bit = 1 << bits.trailing_zeros();
+            if contains[mask ^ bit] {
+                contains[mask] = true;
+                break;
+            }
+            bits ^= bit;
+        }
+        if !contains[mask] && qualifies(mask) {
+            contains[mask] = true;
+            minimal[mask] = true;
+        }
+    }
+    minimal
+}
+
+fn scenarios(
+    current: &Problem,
+    rule: &[Cube],
+    live: &BTreeMap<&str, Location>,
+    actual: Finding,
+    work: &mut Budget,
+    space: &mut Budget,
+) -> Result<Vec<Scenario>, Error> {
+    if live.len() > 12 {
+        return Err(Error::Limit("at most 12 live observations per explanation"));
+    }
+    let size = 1usize << live.len();
+    // Account for repeated identifiers across all explanations before copying.
+    for id in live.keys() {
+        space.spend(id.len().saturating_mul(size), "history explanation IDs")?;
+    }
+    space.spend(256 * size, "history explanation rows")?;
+    let mut findings = Vec::with_capacity(size);
+    // Keep one working copy. Every trial resets all live cells from the
+    // snapshot so that no hypothetical withdrawal affects a later trial.
+    let mut alternative = current.clone();
+    let cells: Vec<_> = live
+        .values()
+        .rev()
+        .map(|&loc| (loc, *loc.cell(&mut alternative)))
+        .collect();
+    for mask in 0..size {
+        work.spend(1 + live.len() + current.study.cases.len(), "withdrawal")?;
+        for (i, &(loc, original)) in cells.iter().enumerate() {
+            *loc.cell(&mut alternative) = if mask & (1 << i) == 0 {
+                original
+            } else {
+                Value::Unknown
+            };
+        }
+        findings.push(alternative.infer_with(rule, work)?.finding());
+    }
+    let full = size - 1;
+    let losses = minimal_sets(size, |removed| findings[removed] != actual);
+    let supports = minimal_sets(size, |kept| findings[full ^ kept] == actual);
+    let mut result = Vec::with_capacity(size);
+    for (mask, finding) in findings.into_iter().enumerate() {
+        let mut retained = Vec::new();
+        let mut withdrawn = Vec::new();
+        for (i, id) in live.keys().enumerate() {
+            if mask & (1 << (live.len() - 1 - i)) == 0 {
+                retained.push((*id).to_owned());
+            } else {
+                withdrawn.push((*id).to_owned());
+            }
+        }
+        result.push(Scenario {
+            retained,
+            withdrawn,
+            finding,
+            minimal_support: supports[full ^ mask],
+            minimal_withdrawal: losses[mask],
+        });
+    }
+    Ok(result)
 }
 
 impl Problem {
@@ -278,6 +378,7 @@ impl Problem {
         let mut p = self.clone();
         let mut seen = BTreeSet::new();
         let mut live = BTreeMap::new();
+        let mut space = Budget(16 * 1024 * 1024);
         let mut lookup = Lookup::default();
         let mut steps = Vec::new();
         let value = |x: bool| if x { Value::One } else { Value::Zero };
@@ -290,6 +391,7 @@ impl Problem {
                 });
             }
             let mut justified = None;
+            let mut explanation = None;
             match &event.operation {
                 Operation::Observe {
                     measurement,
@@ -313,22 +415,32 @@ impl Problem {
                         return Err(Error::Schema("observation requires an unknown cell"));
                     }
                     *loc.cell(&mut p) = value(*v);
-                    live.insert(&event.id, loc);
+                    live.insert(event.id.as_str(), loc);
                 }
                 Operation::Withdraw { previous } | Operation::Correct { previous, .. } => {
                     let loc = live
-                        .remove(previous)
+                        .remove(previous.as_str())
                         .ok_or(Error::Schema("stale or absent evidence ID"))?;
                     if let Operation::Correct { value: v, .. } = &event.operation {
                         *loc.cell(&mut p) = value(*v);
-                        live.insert(&event.id, loc);
+                        live.insert(event.id.as_str(), loc);
                     } else {
                         *loc.cell(&mut p) = Value::Unknown;
                     }
                 }
                 Operation::Announce { claim } => justified = Some(*claim == current.finding()),
+                Operation::Explain {} => {
+                    explanation = Some(scenarios(
+                        &p,
+                        rule,
+                        &live,
+                        current.finding(),
+                        &mut work,
+                        &mut space,
+                    )?);
+                }
             }
-            if justified.is_none() {
+            if justified.is_none() && explanation.is_none() {
                 work.spend(p.study.cases.len(), "historical field")?;
                 current = p.infer_with(rule, &mut work)?;
             }
@@ -336,6 +448,7 @@ impl Problem {
                 event: event.id.clone(),
                 finding: current.finding(),
                 justified,
+                scenarios: explanation,
             });
         }
         Ok(History {

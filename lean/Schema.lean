@@ -50,6 +50,7 @@ def events (q : Value) : Option Unit := do
     match ← text op "kind" with
     | "observe" => keys op ["kind","measurement","value"]
     | "announce" => keys op ["kind","claim"]
+    | "explain" => keys op ["kind"]
     | "correct" => keys op ["kind","previous","value"]
     | "withdraw" => keys op ["kind","previous"]
     | _ => none

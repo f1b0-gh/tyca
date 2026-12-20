@@ -6,7 +6,9 @@ mod refit;
 mod research;
 pub use infer::{Completion, Decision, Fill, Inference, Stop, Support};
 pub use refit::{Audit, Block, Interval, Release, Witness};
-pub use research::{Design, Event, Finding, History, Measurement, Operation, Step, Strategy};
+pub use research::{
+    Design, Event, Finding, History, Measurement, Operation, Scenario, Step, Strategy,
+};
 use serde::Serialize;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]

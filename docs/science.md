@@ -103,7 +103,7 @@ Building on [Dobra and Fienberg’s work on table totals](https://sites.stat.was
 
 ## Was the conclusion justified at the time?
 
-[DyLean’s trace model](https://github.com/BobDyLean/dylean/blob/main/DY/Trace/Basic.lean) suggests a further question. How much evidence had the researcher seen when they announced the result? DTYCA uses its own event log and has no DyLean dependency.
+How much evidence had the researcher seen when they announced the result? DTYCA records events in order. A [Lean proof](../lean/Temporal.lean) shows that two investigations with the same starting study, question and sequence of events must agree up to that point, even when later records contradict one another. The [optional DyLean proof](../verification/DyLean.lean) connects this result to [DyLean’s trace model](https://github.com/BobDyLean/dylean/blob/5c4f38e89e91b2da34db61cf3875c7b08977e52f/DY/Trace/Basic.lean).
 
 In the [history example](../examples/history.json), four cases match and the cutoff is 100%. The first three succeeded. The fourth outcome is unknown.
 
@@ -118,3 +118,15 @@ In the [history example](../examples/history.json), four cases match and the cut
 A final table alone cannot tell us which announcement was justified. The [Rust implementation](../rust/tyca/src/dtyca/research.rs) and [Lean checker](../lean/Research.lean) replay the supplied events in order. The check assumes the log accurately records what was known at each step.
 
 Why could a proved claim become refuted? For a fixed, supported claim, [Lean proves](../lean/Evidence.lean) that a decisive verdict persists when new evidence only narrows the possibilities and leaves at least one. Correcting a success to a failure reopens a possibility that the earlier observation had excluded. Withdrawing the correction leaves the outcome unknown.
+
+## Which evidence would change the conclusion?
+
+In the [withdrawal example](../examples/withdrawals.json), all three applications arrived on time. Two approvals are enough. The first is already in the study. Two later records, **a** and **b**, each report another approval.
+
+| What the researcher knows | Verdict | Which later records suffice? | Which withdrawals change the verdict? |
+|---|---|---|---|
+| Both a and b report approval | Proved | Either a alone or b alone | Both a and b together |
+| A correction c replaces b with a rejection | Proved | a alone | a alone |
+| The researcher withdraws a | Underdetermined | No later records are needed for this verdict | No withdrawal can decide it |
+
+The correction leaves the verdict unchanged but makes **a** indispensable. Testing one withdrawal at a time would miss the joint dependency in the first row. The [`explain` event](../USAGE.md#evidence-dependencies) checks every combination at the point where it appears, keeping the initial study fixed. The table shows minimal sets. No smaller subset of the same records has the stated effect.

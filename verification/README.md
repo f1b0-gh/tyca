@@ -69,15 +69,30 @@ These are mathematical results for a specified question class. The Rust planner'
 3. [Schema](../lean/Schema.lean), [named projections](../lean/Named.lean), [report checks](../lean/Reports.lean) and [work accounting](../lean/Work.lean) interpret the request and verify its answer. The specialised checks cover [CSV](../lean/ImportCsv.lean), [audits](../lean/Diagnostics.lean), [fuzzy values](../lean/Calibrated.lean), [nominal levels](../lean/Nominal.lean), [measurement strategies and event histories](../lean/Research.lean) and [refit releases](../lean/Release.lean).
 4. The command returns the bytes read and validated by Lean. It discards the candidate and build directory on exit. Save the original request independently of the result for later checking.
 
-Three general consequences apply to arbitrary accepted strings.
+Four general consequences apply to arbitrary accepted strings.
 
 * [`Gate.inference`](../lean/Gate.lean) relates the actual binary decision to all compatible completions of the named field. With guaranteed support, proved means every completion passes, refuted means every completion fails and underdetermined supplies completions on both sides. A target containing an inapplicable case and the two support diagnostics remain distinct.
 * [`Gate.optimum`](../lean/Gate.lean) links a fit or successful observed cover to a feasible sublist of the recomputed primes. [`optimal_iff` and `optimal_cost`](../lean/Analysis.lean) exclude every cheaper sublist, including both tie-breaks.
 * [`Gate.exhaustive`](../lean/CertifiedSearch.lean) characterises the binary search result in both directions. Every listed term passes without a passing proper generalisation. Every candidate satisfying those conditions is present. The case, truth-table and candidate charges fit the original budget.
+* [`Gate.history`](../lean/Temporal.lean) binds the input events, unique IDs, checked budget, initial and final findings and every decoded step to one replay. The following results apply to this replay.
 
 The remaining report checks are executable specifications evaluated on each transaction. The [evidence index](../spec/claims.tsv) separately records which Rust functions have an implementation proof. The public Rust calls still carry empirical status.
 
 `scripts/verify.sh reports` checks that index, runs the kernel on all 19 operations and exercises rejected inputs. [The mutation harness](../scripts/Mutations.lean) deletes object members and array entries, inserts unexpected members and replaces each scalar in turn. These mutations exercise the evaluator. Separate file-level tests cover a different original request, a forged count, an unfunded search and invalid UTF-8.
+
+## Investigation histories
+
+[`Research.event_sound`](../lean/Temporal.lean) proves that each step has the warranted finding after the event. An announcement is marked justified exactly when the preceding evidence warrants it. The meaning of each finding uses [compatible datasets](../lean/Warranted.lean), including the two support diagnostics and a separate applicability check. `prefix_run` splits a successful replay at any point. `no_hindsight` proves that different continuations cannot change earlier steps.
+
+At any point, `live_ids` proves that the active IDs are exactly the observations and corrections that no later event up to that point has withdrawn or replaced. Each appears once. Withdrawing a correction cannot revive an earlier observation. The model draws no extra information from the researcher's choice of which cell to measure.
+
+For an [explanation](../examples/withdrawals.json), `all_withdrawals` covers every selection of live IDs. `scenarios_exact` characterises the rows by partitions of those observations. `scenario_sound` connects each row to the warranted finding after restoring the specified cells to unknown. `support_exactly` and `withdrawal_exactly` characterise both flags by comparison with every proper subset. The proof uses the [Lean event semantics](../lean/Research.lean). It assumes the initial data and supplied chronology. It cannot authenticate either.
+
+The Rust producer uses subsets represented by bit masks. Lean enumerates partitions independently. These are proofs about accepted reports. The Rust event loop and subset algorithm have [regression and exhaustive small-case tests](../rust/tyca/tests/temporal.rs) and remain outside the extracted Rust core.
+
+### Optional DyLean integration
+
+Run `scripts/verify.sh dylean` to fetch the [pinned DyLean source](https://github.com/BobDyLean/dylean/tree/5c4f38e89e91b2da34db61cf3875c7b08977e52f), build `DY.Trace.Basic` with the project’s Lean toolchain and check [the bridge](DyLean.lean). `HistoryTrace.checked_prefix` takes the decoded events from an accepted request and proves that every earlier DyLean trace replays to the corresponding prefix of the accepted steps. `common_prefix` covers two continuations of a shared trace. The normal checker uses the local model and requires no DyLean installation.
 
 ## Reproduce from the workspace root
 
